@@ -105,6 +105,9 @@ export default function SolutionView({ lang }: { lang: Language }) {
 
       <h2 className="mt-16 text-[length:var(--text-section)] font-bold leading-tight">{c.whyH}</h2>
       <p className="mt-4 max-w-[65ch]">{c.why}</p>
+      <Link href={pathFor("validation", lang)} className="link mt-2 inline-flex min-h-11 items-center font-medium">
+        {lang === "no" ? "Se alle testresultatene" : "See all the test results"}
+      </Link>
 
       <Link
         href={`${home}#${anchors(lang).contact}`}

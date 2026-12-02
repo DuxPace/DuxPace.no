@@ -25,6 +25,7 @@ const copy = {
       "Ett treffsikkerhetstall for hele tjenesten. Omtrent halvparten av tidsseriene slår ennå ikke referansen.",
     ],
     notLink: "Les hva vi fant om alger",
+    testLink: "Se hvordan vi testet",
     whoH: "Hvem det er for",
     who: [
       {
@@ -63,6 +64,7 @@ const copy = {
       "A single accuracy figure for the whole service. About half the time series do not yet beat the baseline.",
     ],
     notLink: "Read what we found about algae",
+    testLink: "See how we tested it",
     whoH: "Who it is for",
     who: [
       {
@@ -122,6 +124,9 @@ export default async function HomeView({ lang }: { lang: Language }) {
             <p key={p} className="mt-5 max-w-[65ch]">{p}</p>
           ))}
           <p className="mt-5 text-sm text-ink-2">{c.evidenceSource}</p>
+          <Link href={pathFor("validation", lang)} className="link mt-3 inline-flex min-h-11 items-center font-medium">
+            {c.testLink}
+          </Link>
         </div>
         <aside className="md:col-span-5 self-start rounded-[var(--radius-block)] bg-sea p-6 md:p-8">
           <h3 className="text-xl font-bold">{c.notH}</h3>
