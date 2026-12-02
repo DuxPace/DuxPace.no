@@ -27,6 +27,8 @@ export default function Footer({ lang }: { lang: Language }) {
           <nav aria-label={t.footer.pages} className="md:col-span-3 flex flex-col text-on-deep-2">
             <Link href={pathFor("solution", lang)} className={linkClass}>{t.nav.solution}</Link>
             <Link href={pathFor("algae", lang)} className={linkClass}>{t.nav.algae}</Link>
+            <Link href={pathFor("oxygen", lang)} className={linkClass}>{lang === "no" ? "Lavt oksygen" : "Low oxygen"}</Link>
+            <Link href={pathFor("validation", lang)} className={linkClass}>{lang === "no" ? "Slik testet vi" : "How we tested"}</Link>
             <Link href={pathFor("privacy", lang)} className={linkClass}>{t.footer.privacy}</Link>
             {process.env.NEXT_PUBLIC_GA_ID && (
               <CookieSettingsButton label={t.footer.cookies} className={`${linkClass} text-left`} />

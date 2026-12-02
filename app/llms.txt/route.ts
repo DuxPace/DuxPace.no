@@ -2,6 +2,7 @@ import { siteConfig, translations, urlFor } from "../lib/data/content";
 import { solutionCopy } from "../features/pages/SolutionView";
 import { algaeCopy } from "../features/pages/AlgaeView";
 import { validationCopy } from "../features/pages/ValidationView";
+import { oxygenCopy } from "../features/pages/OxygenView";
 
 export const dynamic = "force-static";
 
@@ -20,6 +21,7 @@ export function GET() {
     `- [${solutionCopy.en.title}](${urlFor("solution", "en")}): ${solutionCopy.en.description}`,
     `- [${algaeCopy.en.title}](${urlFor("algae", "en")}): ${algaeCopy.en.description}`,
     `- [${validationCopy.en.title}](${urlFor("validation", "en")}): ${validationCopy.en.description}`,
+    `- [${oxygenCopy.en.title}](${urlFor("oxygen", "en")}): ${oxygenCopy.en.description}`,
     "",
     "## Contact",
     `- Email: ${siteConfig.email}`,
