@@ -37,7 +37,7 @@ export const privacyCopy = {
       {
         h: "Dine rettigheter",
         p: [
-          "Du kan be om innsyn i, retting av og sletting av opplysninger vi har om deg. Skriv til oss på e-post. Mener du at vi behandler opplysninger i strid med regelverket, kan du klage til Datatilsynet.",
+          "Du kan be om innsyn i, retting av og sletting av opplysninger vi har om deg. DuxPace er ansvarlig for opplysningene. Skriv til oss på planet@duxpace.no. Mener du at vi behandler opplysninger i strid med regelverket, kan du klage til Datatilsynet.",
         ],
       },
     ],
@@ -77,7 +77,7 @@ export const privacyCopy = {
       {
         h: "Your rights",
         p: [
-          "You can ask for access to, correction of and deletion of data we hold about you. Write to us by email. If you believe we process data unlawfully, you can complain to Datatilsynet, the Norwegian Data Protection Authority.",
+          "You can ask for access to, correction of and deletion of data we hold about you. DuxPace is responsible for this data. Write to us at planet@duxpace.no. If you believe we process data unlawfully, you can complain to Datatilsynet, the Norwegian Data Protection Authority.",
         ],
       },
     ],
