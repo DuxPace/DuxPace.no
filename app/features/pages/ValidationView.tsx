@@ -67,7 +67,7 @@ export const validationCopy = {
         h: "Alger og satellitt: et ærlig nei",
         p: [
           "Vi ville vite om fargeindekser fra Sentinel-2, først og fremst klorofyllindeksen NDCI, følger algetellingene ved en av lokalitetene. Vi koblet satellittdataene mot 16 ukentlige algeprøver.",
-          "Med skyfilteret vi vanligvis bruker kunne bare én scene i hele perioden kobles til en prøve. Med et løsere filter hadde 42 av 215 scener en telling, og vi fikk 17 til 18 par per indeks. Ingenting var signifikant: NDCI mot antall kiselalger ga r = 0,00, og enkeltbåndene lå mellom -0,16 og +0,36.",
+          "Med skyfilteret vi vanligvis bruker kunne bare én scene i hele perioden kobles til en prøve. Med et løsere filter hadde 42 av 215 scener en telling, og vi fikk 17 til 18 par per indeks. Ingenting var signifikant: NDCI mot logaritmen av antall kiselalger ga r = 0,00, og enkeltbåndene lå mellom -0,16 og +0,36.",
           "To grunner: for få prøver, og skyfilteret fjerner de fleste dagene med prøvetaking. Det betyr ikke at det er umulig, men at vi ikke kan love algevarsel fra satellitt i dag.",
         ],
       },
@@ -130,7 +130,7 @@ export const validationCopy = {
         h: "Algae and satellites: an honest no",
         p: [
           "We wanted to know whether Sentinel-2 colour indices, chiefly the chlorophyll index NDCI, track the algae counts at one of the sites. We matched the satellite data with 16 weekly algae samples.",
-          "With our usual cloud filter only one scene in the whole period could be matched to a sample. With a looser filter 42 of 215 scenes carried a count, giving 17 to 18 pairs per index. Nothing was significant: NDCI against diatom counts gave r = 0.00, and single bands ranged from -0.16 to +0.36.",
+          "With our usual cloud filter only one scene in the whole period could be matched to a sample. With a looser filter 42 of 215 scenes carried a count, giving 17 to 18 pairs per index. Nothing was significant: NDCI against log diatom counts gave r = 0.00, and single bands ranged from -0.16 to +0.36.",
           "Two reasons: too few samples, and the cloud filter removes most of the sampling days. That does not make it impossible, but we cannot promise algae warnings from satellite today.",
         ],
       },
