@@ -108,6 +108,9 @@ export default function SolutionView({ lang }: { lang: Language }) {
       <Link href={pathFor("validation", lang)} className="link mt-2 inline-flex min-h-11 items-center font-medium">
         {lang === "no" ? "Se alle testresultatene" : "See all the test results"}
       </Link>
+      <Link href={pathFor("oxygen", lang)} className="link mt-2 ml-6 inline-flex min-h-11 items-center font-medium">
+        {lang === "no" ? "Les om lavt oksygen i merden" : "Read about low oxygen in pens"}
+      </Link>
 
       <Link
         href={`${home}#${anchors(lang).contact}`}

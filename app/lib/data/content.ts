@@ -12,6 +12,7 @@ export const routes = {
   algae: { no: "/alger", en: "/en/algae" },
   news: { no: "/nyheter", en: "/en/news" },
   validation: { no: "/validering", en: "/en/validation" },
+  oxygen: { no: "/oksygen", en: "/en/oxygen" },
   privacy: { no: "/personvern", en: "/en/privacy" },
 } as const;
 
