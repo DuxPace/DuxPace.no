@@ -105,6 +105,9 @@ export default function AlgaeView({ lang }: { lang: Language }) {
           ))}
         </section>
       ))}
+      <Link href={pathFor("validation", lang)} className="link mt-4 inline-flex min-h-11 items-center font-medium">
+        {lang === "no" ? "Se hele testen" : "See the full test"}
+      </Link>
       <section className="mt-14 rounded-[var(--radius-block)] bg-sea p-6 md:p-8 max-w-3xl">
         <h2 className="text-xl font-bold">{c.sourcesH}</h2>
         <ul className="mt-3">

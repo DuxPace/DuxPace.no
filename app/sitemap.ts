@@ -19,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...entry("home"),
     ...entry("solution"),
     ...entry("algae"),
+    ...entry("validation"),
     ...entry("privacy"),
     ...news.flatMap((n) => entry("news", n.slug, n.publishedAt)),
   ];
