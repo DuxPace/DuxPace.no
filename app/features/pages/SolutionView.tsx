@@ -8,12 +8,12 @@ export const solutionCopy = {
   no: {
     title: "Slik lages varselet",
     description:
-      "Fra sensorene i merden til et 48-timersvarsel med kalibrert usikkerhet, kjørt hver natt. Hva DuxPace leverer, og hva vi ikke lover.",
-    lead: "Fire trinn, fra måling til varsel, som kjører av seg selv hver natt.",
+      "Fra sensorene i merden til et 48-timersvarsel med kalibrert usikkerhet, kjørt én gang i døgnet. Hva DuxPace leverer, og hva vi ikke lover.",
+    lead: "Fire trinn, fra måling til varsel, som kjører av seg selv én gang i døgnet.",
     steps: [
       {
         h: "Målinger inn",
-        p: "Sensorene i merden måler temperatur, oksygen og saltholdighet på 3, 5 og 10 meters dyp hvert tiende minutt. Vi henter dataene hver natt kl. 03.30 UTC. Uten sensorer i merden finnes det ikke noe varsel i dag; lokaliteter uten egne sensorer er det vi jobber mot, med havmodeller og satellitt.",
+        p: "Sensorene i merden måler temperatur, oksygen og saltholdighet på 3, 5 og 10 meters dyp hvert tiende minutt. Vi henter dataene én gang i døgnet, tidlig om morgenen. Uten sensorer i merden finnes det ikke noe varsel i dag; lokaliteter uten egne sensorer er det vi jobber mot, med havmodeller og satellitt.",
       },
       {
         h: "Varsel",
@@ -25,7 +25,7 @@ export const solutionCopy = {
       },
       {
         h: "Levering",
-        p: "Varselet vises per lokalitet i kartet i oppdretterens dashbord, sammen med en samlet risikoscore fra 0 til 1 for oksygen, temperatur, saltholdighet, algeoppblomstring, lus og turbiditet.",
+        p: "Varselet vises i et kart per lokalitet, sammen med en samlet risikoscore fra 0 til 1 for oksygen, temperatur, saltholdighet, lus og turbiditet.",
       },
     ],
     satH: "Hva satellittene gjør",
@@ -38,12 +38,12 @@ export const solutionCopy = {
   en: {
     title: "How the forecast is made",
     description:
-      "From the sensors in your pens to a 48 hour forecast with calibrated uncertainty, run every night. What DuxPace delivers, and what we do not promise.",
-    lead: "Four steps, from measurement to forecast, running on their own every night.",
+      "From the sensors in your pens to a 48 hour forecast with calibrated uncertainty, run once a day. What DuxPace delivers, and what we do not promise.",
+    lead: "Four steps, from measurement to forecast, running on their own once a day.",
     steps: [
       {
         h: "Measurements in",
-        p: "Sensors in the pen measure temperature, oxygen and salinity at 3, 5 and 10 metres every ten minutes. We collect the data every night at 03:30 UTC. Without sensors in the pen there is no forecast today; sites without their own sensors are what we are working toward, using ocean models and satellite.",
+        p: "Sensors in the pen measure temperature, oxygen and salinity at 3, 5 and 10 metres every ten minutes. We collect the data once a day, early in the morning. Without sensors in the pen there is no forecast today; sites without their own sensors are what we are working toward, using ocean models and satellite.",
       },
       {
         h: "Forecast",
@@ -55,7 +55,7 @@ export const solutionCopy = {
       },
       {
         h: "Delivery",
-        p: "The forecast appears for each site on the map in the farmer's dashboard, next to a combined risk score from 0 to 1 for oxygen, temperature, salinity, algal blooms, lice and turbidity.",
+        p: "The forecast appears on a map for each site, next to a combined risk score from 0 to 1 for oxygen, temperature, salinity, lice and turbidity.",
       },
     ],
     satH: "What the satellites do",

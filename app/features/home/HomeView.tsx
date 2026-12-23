@@ -10,7 +10,7 @@ import ContactForm from "./ContactForm";
 const copy = {
   no: {
     h1: "Vannet i merden, to døgn frem.",
-    lead: "Vi varsler temperatur, oksygen og saltholdighet for hver lokalitet, med et usikkerhetsbånd som faktisk holder. Varselet bygger på sensorene som allerede står i merdene, og oppdateres hver natt.",
+    lead: "Vi varsler temperatur, oksygen og saltholdighet for lokaliteter med sensorer i merden, med et usikkerhetsbånd som faktisk holder. Varselet bygger på sensorene som allerede står der, og oppdateres én gang i døgnet.",
     cta: "Be om et varsel for din lokalitet",
     how: "Slik lages varselet",
     evidenceH: "Hva varselet har vist",
@@ -30,7 +30,7 @@ const copy = {
     who: [
       {
         h: "Oppdrettere",
-        p: "Et varsel per lokalitet og per dyp, to døgn frem. Nok tid til å planlegge fôring og tiltak før oksygen eller temperatur går feil vei.",
+        p: "Et varsel per målt dyp, to døgn frem, for lokaliteter med sensorer i merden. Nok tid til å planlegge fôring og tiltak før oksygen eller temperatur går feil vei.",
       },
       {
         h: "Forsikring",
@@ -49,7 +49,7 @@ const copy = {
   },
   en: {
     h1: "The water in your pens, two days ahead.",
-    lead: "We forecast temperature, oxygen and salinity for each site, with an uncertainty band that holds up. The forecast is built on the sensors already in your pens and refreshes every night.",
+    lead: "We forecast temperature, oxygen and salinity for sites with sensors in the pens, with an uncertainty band that holds up. The forecast is built on the sensors already there and refreshes once a day.",
     cta: "Ask for a forecast for your site",
     how: "How the forecast is made",
     evidenceH: "What the forecast has shown",
@@ -69,7 +69,7 @@ const copy = {
     who: [
       {
         h: "Fish farmers",
-        p: "A forecast for each site and each depth, two days ahead. Enough time to plan feeding and measures before oxygen or temperature turn the wrong way.",
+        p: "A forecast for each measured depth, two days ahead, for sites with sensors in the pens. Enough time to plan feeding and measures before oxygen or temperature turn the wrong way.",
       },
       {
         h: "Insurers",
