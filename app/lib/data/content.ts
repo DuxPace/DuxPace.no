@@ -61,7 +61,7 @@ export const translations = {
     meta: {
       title: "DuxPace: vannkvalitet 48 timer frem for havbruk",
       description:
-        "DuxPace varsler temperatur, oksygen og saltholdighet 48 timer frem for oppdrettslokaliteter, med kalibrerte usikkerhetsbånd. Bygget ved NTNU i Trondheim.",
+        "DuxPace varsler temperatur, oksygen og saltholdighet 48 timer frem for oppdrettslokaliteter, med usikkerhetsbånd. Bygget ved NTNU i Trondheim.",
     },
     skip: "Hopp til innholdet",
     nav: {
@@ -123,7 +123,7 @@ export const translations = {
     meta: {
       title: "DuxPace: water quality 48 hours ahead for fish farms",
       description:
-        "DuxPace forecasts temperature, oxygen and salinity 48 hours ahead for salmon farming sites, with calibrated uncertainty bands. Built at NTNU in Trondheim, Norway.",
+        "DuxPace forecasts temperature, oxygen and salinity 48 hours ahead for salmon farming sites, with uncertainty bands. Built at NTNU in Trondheim, Norway.",
     },
     skip: "Skip to content",
     nav: {

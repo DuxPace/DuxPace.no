@@ -8,7 +8,7 @@ export const solutionCopy = {
   no: {
     title: "Slik lages varselet",
     description:
-      "Fra sensorene i merden til et 48-timersvarsel med kalibrert usikkerhet, kjørt én gang i døgnet. Hva DuxPace leverer, og hva vi ikke lover.",
+      "Fra sensorene i merden til et 48-timersvarsel med usikkerhetsbånd, kjørt én gang i døgnet. Hva DuxPace leverer, og hva vi ikke lover.",
     lead: "Fire trinn, fra måling til varsel, som kjører av seg selv én gang i døgnet.",
     steps: [
       {
@@ -21,7 +21,7 @@ export const solutionCopy = {
       },
       {
         h: "Usikkerhet",
-        p: "Hvert varsel får et bånd som skal fange 80 prosent av målingene. Vi sjekker at det holder: i testene, ved fem lokaliteter med sensorer i Nordfjord, havnet 80,9 prosent innenfor.",
+        p: "Hvert varsel får et bånd som skal fange 80 prosent av målingene. Båndene er foreløpig for brede: i siste kjøring havnet alle kontrollerte serier helt innenfor 80-prosentbåndet, så båndet sier mindre enn det burde. Det jobber vi med.",
       },
       {
         h: "Levering",
@@ -31,14 +31,14 @@ export const solutionCopy = {
     satH: "Hva satellittene gjør",
     sat: "Satellittdata går inn i risikoscoren, ikke i selve 48-timersvarselet. Sentinel-2 gir turbiditet og en klorofyllindeks for overflaten. Havtemperatur fra Sentinel-3 brukes i en indeks for lusens utviklingsvilkår. Dette erstatter ikke Havforskningsinstituttets algestatus, som gir ukentlig status for skadelige alger per produksjonsområde og bør følges uansett.",
     whyH: "Hvorfor 48 timer",
-    why: "Vi testet også 30 dager frem. Da tapte varselet mot en flat linje i 21 av 34 tidsserier, så vi sluttet å vise det. Det vi viser og det vi kan forsvare, er det samme tallet.",
+    why: "Vi testet også 30 dager frem. I ett testvindu tapte varselet mot en flat linje i 21 av 34 tidsserier, så vi sluttet å vise det. Det vi viser og det vi kan forsvare, er det samme tallet.",
     hi: "Algestatus hos Havforskningsinstituttet",
     cta: "Be om et varsel for din lokalitet",
   },
   en: {
     title: "How the forecast is made",
     description:
-      "From the sensors in your pens to a 48 hour forecast with calibrated uncertainty, run once a day. What DuxPace delivers, and what we do not promise.",
+      "From the sensors in your pens to a 48 hour forecast with an uncertainty band, run once a day. What DuxPace delivers, and what we do not promise.",
     lead: "Four steps, from measurement to forecast, running on their own once a day.",
     steps: [
       {
@@ -51,7 +51,7 @@ export const solutionCopy = {
       },
       {
         h: "Uncertainty",
-        p: "Every forecast carries a band meant to catch 80 percent of measurements. We check that it holds: in testing, at five sites with sensors in Nordfjord, 80.9 percent fell inside.",
+        p: "Every forecast carries a band meant to catch 80 percent of measurements. The bands are currently too wide: in the latest run every checked series fell inside its 80 percent band, so the band says less than it should. We are working on it.",
       },
       {
         h: "Delivery",
@@ -61,7 +61,7 @@ export const solutionCopy = {
     satH: "What the satellites do",
     sat: "Satellite data feeds the risk score, not the 48 hour forecast itself. Sentinel-2 gives turbidity and a surface chlorophyll index. Sea temperature from Sentinel-3 goes into an index of how favourable conditions are for lice development. None of this replaces the Institute of Marine Research algae status, which gives a weekly status of harmful algae per production area and is worth following regardless.",
     whyH: "Why 48 hours",
-    why: "We also tested 30 days ahead. There the forecast lost to a flat line in 21 of 34 time series, so we stopped showing it. What we show and what we can defend are the same number.",
+    why: "We also tested 30 days ahead. In one test window the forecast lost to a flat line in 21 of 34 time series, so we stopped showing it. What we show and what we can defend are the same number.",
     hi: "Algestatus at the Institute of Marine Research",
     cta: "Ask for a forecast for your site",
   },
