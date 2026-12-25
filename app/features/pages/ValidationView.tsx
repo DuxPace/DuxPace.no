@@ -12,8 +12,8 @@ const RATIOS = [
 ];
 
 const NORKYST = [
-  { horizon: { no: "24 timer frem", en: "24 hours ahead" }, gain: { no: "8 prosent bedre", en: "8 percent better" } },
-  { horizon: { no: "48 timer frem", en: "48 hours ahead" }, gain: { no: "21 prosent bedre", en: "21 percent better" } },
+  { horizon: { no: "24 timer frem", en: "24 hours ahead" }, gain: { no: "8 prosent lavere feil", en: "8 percent lower error" } },
+  { horizon: { no: "48 timer frem", en: "48 hours ahead" }, gain: { no: "21 prosent lavere feil", en: "21 percent lower error" } },
 ];
 
 export const validationCopy = {
@@ -45,10 +45,10 @@ export const validationCopy = {
         ratioNote:
           "Samlet er varselet omtrent like godt som referansen, ikke bedre. En kontroll i systemet bestemmer hvilke varsler som vises, og varslene som slipper gjennom, er litt bedre enn referansen. Oksygenvarselet slår ikke referansen 48 timer frem, noe som også er vanlig i fagfeltet.",
         norkystCaption:
-          "Temperatur ved én lokalitet, 3 og 10 meters dyp: en metode som demper havmodellen NorKyst800, mot referansen. Tilbaketest over 82 dager i 2026, med NorKyst-arkivet i stedet for selve havvarselet",
+          "Tilbaketest, temperatur ved én lokalitet, 3 og 10 meters dyp: lavere feil med dempet NorKyst800, sammenlignet med det samme varselet uten NorKyst. 82 dager fra 30. mars til 21. juni 2026, med NorKyst-arkivet i stedet for selve havvarselet",
         norkystCols: ["Horisont", "Resultat"],
         norkystNote:
-          "Dette er det beste resultatet så langt. Det er én lokalitet og én variabel, og en tilbaketest, ikke varsler gitt på forhånd.",
+          "Dette er det beste resultatet så langt. Det er én lokalitet og én variabel, og en tilbaketest, ikke varsler gitt på forhånd. Fordi arkivet er mer presist enn et ekte havvarsel, er gevinsten i drift trolig mindre.",
       },
       bands: {
         h: "Usikkerhetsbåndet",
@@ -119,10 +119,10 @@ export const validationCopy = {
         ratioNote:
           "Overall the forecast is about as good as the baseline, not better. A check in the system decides which forecasts are shown, and the forecasts that pass it are slightly better than the baseline. The oxygen forecast does not beat the baseline 48 hours ahead, which is also common in the field.",
         norkystCaption:
-          "Temperature at one site, 3 and 10 metres: a method that damps the NorKyst800 ocean model, against the baseline. Backtest over 82 days in 2026, using the NorKyst archive in place of its forecast",
+          "Backtest, temperature at one site, 3 and 10 metres: lower error with damped NorKyst800, compared with the same forecast without NorKyst. 82 days from 30 March to 21 June 2026, using the NorKyst archive in place of its forecast",
         norkystCols: ["Horizon", "Result"],
         norkystNote:
-          "This is the best result so far. It is one site and one variable, and a backtest, not forecasts issued in advance.",
+          "This is the best result so far. It is one site and one variable, and a backtest, not forecasts issued in advance. Because the archive is more accurate than a real ocean forecast, the live gain is likely smaller.",
       },
       bands: {
         h: "The uncertainty band",

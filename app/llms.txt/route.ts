@@ -13,7 +13,7 @@ export function GET() {
     "",
     `> ${en.description}`,
     "",
-    "DuxPace forecasts water temperature, oxygen and salinity 48 hours ahead for individual salmon farming sites in Norway, from in-pen sensors, with uncertainty bands. Over 378 forecasts the model is about level with persistence; the forecasts it serves beat persistence. A damped NorKyst800 method improved 48 hour temperature forecasts by 21 percent in an 82 day backtest at one site. It does not claim to predict algal blooms from satellite.",
+    "DuxPace forecasts water temperature, oxygen and salinity 48 hours ahead for individual salmon farming sites in Norway, from in-pen sensors, with uncertainty bands. Over 378 forecasts the model is about level with persistence; the forecasts it serves beat persistence. In an 82 day backtest at one site, a damped NorKyst800 term cut 48 hour temperature error by 21 percent compared with the same forecast without it. It does not claim to predict algal blooms from satellite.",
     "",
     "## Pages",
     `- [Home (Norwegian)](${urlFor("home", "no")})`,

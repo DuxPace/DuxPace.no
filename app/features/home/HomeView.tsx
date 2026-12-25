@@ -16,7 +16,7 @@ const copy = {
     evidenceH: "Hva varselet har vist",
     evidence: [
       "Vi har testet 48-timersvarselet mot det enkleste alternativet en oppdretter har: å anta at vannet i morgen er som vannet nå. Over 378 varsler ved fem lokaliteter var modellen omtrent like god som det, ikke bedre. Varslene systemet faktisk viser, slår referansen, mens de det holder tilbake, ikke gjør det.",
-      "Det beste resultatet så langt: en metode som demper havmodellen NorKyst800 ga 21 prosent bedre temperaturvarsel 48 timer frem, og 8 prosent bedre 24 timer frem, i en tilbaketest over 82 dager i 2026 ved én lokalitet, der NorKyst-arkivet ble brukt i stedet for selve havvarselet.",
+      "Det beste resultatet så langt er en tilbaketest: ved én lokalitet ga dempet bruk av havmodellen NorKyst800 21 prosent lavere feil for temperatur 48 timer frem, og 8 prosent lavere 24 timer frem, sammenlignet med det samme varselet uten NorKyst. Testen gikk over 82 dager i 2026 og brukte NorKyst-arkivet i stedet for selve havvarselet, så gevinsten i drift er trolig mindre.",
     ],
     evidenceSource: "Kilde: egne tester høsten 2026.",
     notH: "Det vi ikke lover",
@@ -55,7 +55,7 @@ const copy = {
     evidenceH: "What the forecast has shown",
     evidence: [
       "We tested the 48 hour forecast against the simplest option a farmer has: assume the water tomorrow is like the water now. Over 378 forecasts at five sites the model was about as good as that, not better. The forecasts the system actually shows beat the baseline, while the ones it holds back do not.",
-      "The best result so far: a method that damps the NorKyst800 ocean model gave a 21 percent better temperature forecast 48 hours ahead, and 8 percent better 24 hours ahead, in a backtest over 82 days in 2026 at one site, using the NorKyst archive in place of its forecast.",
+      "The best result so far is a backtest: at one site, a damped use of the NorKyst800 ocean model cut the temperature error by 21 percent 48 hours ahead, and by 8 percent 24 hours ahead, compared with the same forecast without NorKyst. The test ran over 82 days in 2026 and used the NorKyst archive in place of its forecast, so the live gain is likely smaller.",
     ],
     evidenceSource: "Source: our own tests in autumn 2026.",
     notH: "What we do not promise",
