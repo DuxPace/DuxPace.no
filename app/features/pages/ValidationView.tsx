@@ -4,21 +4,16 @@ import { anchors } from "../../shared/components/Header";
 import JsonLd from "../../shared/components/JsonLd";
 import Article from "./Article";
 
-// Every figure comes from ml-predictions/docs/pitch_results_2026-11.md. Sites are anonymised on purpose.
-const OVERALL = [
-  { metric: { no: "Median ferdighet mot referansen", en: "Median skill against the baseline" }, before: "-0,742", after: "+0,009", beforeEn: "-0.742", afterEn: "+0.009" },
-  { metric: { no: "Tidsserier som slår referansen", en: "Series that beat the baseline" }, before: "11 av 43", after: "21 av 43", beforeEn: "11 of 43", afterEn: "21 of 43" },
-  { metric: { no: "80-prosentbåndet, faktisk dekning", en: "80 percent band, actual coverage" }, before: "76,0 %", after: "80,9 %", beforeEn: "76.0%", afterEn: "80.9%" },
+// Figures: ml-predictions #130 (378 forecasts, NorKyst backtest) and the nightly run of 24.12.2026. Sites are anonymised on purpose.
+const RATIOS = [
+  { group: { no: "Alle 378 varsler", en: "All 378 forecasts" }, ratio: "1,012", ratioEn: "1.012" },
+  { group: { no: "Varsler systemet viser", en: "Forecasts the system shows" }, ratio: "0,980", ratioEn: "0.980" },
+  { group: { no: "Varsler systemet holder tilbake", en: "Forecasts the system holds back" }, ratio: "1,031", ratioEn: "1.031" },
 ];
 
-const TEMPERATURE = [
-  { site: "A", depth: 10, skill: "0,70", skillEn: "0.70" },
-  { site: "A", depth: 3, skill: "0,26", skillEn: "0.26" },
-  { site: "B", depth: 5, skill: "0,24", skillEn: "0.24" },
-  { site: "A", depth: 5, skill: "0,04", skillEn: "0.04" },
-  { site: "B", depth: 10, skill: "0,04", skillEn: "0.04" },
-  { site: "B", depth: 3, skill: "0,03", skillEn: "0.03" },
-  { site: "C", depth: 10, skill: "0,03", skillEn: "0.03" },
+const NORKYST = [
+  { horizon: { no: "24 timer frem", en: "24 hours ahead" }, gain: { no: "8 prosent lavere feil", en: "8 percent lower error" } },
+  { horizon: { no: "48 timer frem", en: "48 hours ahead" }, gain: { no: "21 prosent lavere feil", en: "21 percent lower error" } },
 ];
 
 export const validationCopy = {
@@ -26,41 +21,45 @@ export const validationCopy = {
     title: "Slik testet vi prognosene",
     description:
       "Hvordan DuxPace testet 48-timersvarselet for temperatur, oksygen og saltholdighet ved fem lokaliteter i Nordfjord, hva vi sammenlignet med, og hva som ikke virket.",
-    lead: "Hvordan vi testet 48-timersvarselet, hva vi sammenlignet med, og hva som ikke virket. Sist oppdatert 2. desember 2026.",
+    lead: "Hvordan vi testet 48-timersvarselet, hva vi sammenlignet med, og hva som ikke virket. Sist oppdatert 25. desember 2026.",
     sections: {
       data: {
         h: "Dataene",
         p: [
-          "Fem oppdrettslokaliteter i Nordfjord med sensorer i merden på 3, 5 og 10 meters dyp, som måler hvert tiende minutt. Vi har opptil fem års data per lokalitet. Til sammen gir det 43 tidsserier for temperatur, oksygen og saltholdighet.",
+          "Fem oppdrettslokaliteter i Nordfjord med sensorer i merden på 3, 5 og 10 meters dyp, som måler hvert tiende minutt. Til sammen gir det 43 tidsserier for temperatur, oksygen og saltholdighet.",
           "Fire av lokalitetene sluttet å rapportere mellom desember 2025 og mars 2026. Et varsel derfra ville handlet om fortiden, så vi viser i dag varsel bare for den lokaliteten som har ferske data.",
         ],
       },
       method: {
         h: "Metoden",
         p: [
-          "Varselet lages på timesdata og starter fra siste faktiske måling. Vi trekker ikke trender ut over perioden modellen er trent på. Horisonten er 48 timer.",
-          "Vi måler ferdighet mot det enkleste alternativet en oppdretter har gratis: å anta at vannet de neste 48 timene er som nå. Positiv ferdighet betyr at varselet er bedre enn det. Null betyr like godt, negativ betyr dårligere.",
+          "Varselet lages på timesdata og starter fra siste faktiske måling. Horisonten er 48 timer.",
+          "Vi sammenligner med det enkleste alternativet en oppdretter har gratis: å anta at vannet de neste 48 timene er som siste måling. Vi deler varselets gjennomsnittlige feil på feilen til dette alternativet. Under 1 betyr at varselet er bedre, over 1 at det er dårligere.",
+          "Vi startet varsler på ti ukentlige tidspunkter for hver tidsserie, til sammen 378 varsler. Det gir et mer ærlig bilde enn å teste på ett enkelt tidsvindu.",
         ],
       },
       results: {
         h: "Resultatene",
-        overallCaption: "Alle 43 tidsserier, 48 timer frem, før og etter to rettelser høsten 2026",
-        cols: ["Mål", "Før", "Nå"],
-        tempCaption: "Temperatur, 48 timer frem, seriene som slår referansen",
-        tempCols: ["Lokalitet", "Dyp", "Ferdighet"],
-        tempNote:
-          "Sju av femten temperaturserier slår referansen. Lokalitet A og B gjør det på alle tre dyp. Omtrent halvparten av alle seriene slår den ennå ikke, og det er grunnen til at vi ikke oppgir ett treffsikkerhetstall for hele tjenesten.",
+        ratioCaption: "Feil i forhold til referansen, 48 timer frem, temperatur, oksygen og saltholdighet samlet (under 1 er bedre)",
+        ratioCols: ["Utvalg", "Forholdstall"],
+        ratioNote:
+          "Samlet er varselet omtrent like godt som referansen, ikke bedre. En kontroll i systemet bestemmer hvilke varsler som vises, og varslene som slipper gjennom, er litt bedre enn referansen. Oksygenvarselet slår ikke referansen 48 timer frem, noe som også er vanlig i fagfeltet.",
+        norkystCaption:
+          "Tilbaketest, temperatur ved én lokalitet, 3 og 10 meters dyp: lavere feil med dempet NorKyst800, sammenlignet med det samme varselet uten NorKyst. 82 dager fra 30. mars til 21. juni 2026, med NorKyst-arkivet i stedet for selve havvarselet",
+        norkystCols: ["Horisont", "Resultat"],
+        norkystNote:
+          "Dette er det beste resultatet så langt. Det er én lokalitet og én variabel, og en tilbaketest, ikke varsler gitt på forhånd. Fordi arkivet er mer presist enn et ekte havvarsel, er gevinsten i drift trolig mindre.",
       },
-      fix: {
-        h: "Hva som endret tallene",
+      bands: {
+        h: "Usikkerhetsbåndet",
         p: [
-          "Ikke en ny modell. Varselet startet fra modellens tilpassede nivå i stedet for siste faktiske måling, og over 48 timer var den forskyvningen mesteparten av feilen. Etter at vi rettet det, og sluttet å trekke trenden videre, gikk medianen fra å tape mot referansen i tre av fire serier til å være omtrent like god.",
+          "Hvert varsel har et bånd som skal fange 80 prosent av målingene. Foreløpig er båndene for brede: i siste kjøring havnet alle kontrollerte serier helt innenfor båndet. Et bånd som alltid treffer, sier for lite om hvor sikkert varselet er. Det jobber vi med.",
         ],
       },
       horizon: {
         h: "Hvorfor ikke 30 dager",
         p: [
-          "Vi testet 30 dager frem. Der tapte varselet mot en flat linje i 21 av 34 tidsserier, selv etter rettelsene. Derfor viser vi bare 48 timer.",
+          "I ett testvindu tapte varselet mot en flat linje i 21 av 34 tidsserier 30 dager frem. Derfor viser vi bare 48 timer.",
         ],
       },
       algae: {
@@ -74,56 +73,67 @@ export const validationCopy = {
       notClaimed: {
         h: "Det vi ikke påstår",
         items: [
-          "Ett treffsikkerhetstall for hele tjenesten.",
+          "At varselet jevnt over slår referansen. Over alle 378 varsler gjør det ikke det.",
+          "At oksygenvarselet slår referansen 48 timer frem.",
+          "At usikkerhetsbåndet treffer 80 prosent i drift. Det er for bredt i dag.",
           "Et varsel 30 dager frem.",
           "Varsel for lokaliteter uten ferske data.",
           "At satellittdata forutsier alger ved disse lokalitetene i dag.",
-          "At 80,9 prosent gjelder hver enkelt serie. Det er et snitt, og enkeltserier spriker.",
+        ],
+      },
+      earlier: {
+        h: "Tall vi har trukket tilbake",
+        p: [
+          "Tidligere oppga vi tall fra ett enkelt testvindu, blant annet 80,9 prosent treff i usikkerhetsbåndet og at 21 av 43 tidsserier slo referansen. Da vi testet over mange varsler, holdt ikke tallene, så vi har fjernet dem.",
         ],
       },
     },
-    source: "Kilde: DuxPace, intern testrapport, november 2026.",
+    source: "Kilde: DuxPace, egne tester, november og desember 2026.",
     cta: "Be om et varsel for din lokalitet",
   },
   en: {
     title: "How we tested the forecasts",
     description:
       "How DuxPace tested its 48 hour forecast of temperature, oxygen and salinity at five sites in Nordfjord, what it was compared with, and what did not work.",
-    lead: "How we tested the 48 hour forecast, what we compared it with, and what did not work. Last updated 2 December 2026.",
+    lead: "How we tested the 48 hour forecast, what we compared it with, and what did not work. Last updated 25 December 2026.",
     sections: {
       data: {
         h: "The data",
         p: [
-          "Five salmon farming sites in Nordfjord with in-pen sensors at 3, 5 and 10 metres, measuring every ten minutes. We hold up to five years of data per site. Together that gives 43 time series of temperature, oxygen and salinity.",
+          "Five salmon farming sites in Nordfjord with in-pen sensors at 3, 5 and 10 metres, measuring every ten minutes. Together that gives 43 time series of temperature, oxygen and salinity.",
           "Four of the sites stopped reporting between December 2025 and March 2026. A forecast from them would be about the past, so today we show forecasts only for the site with current data.",
         ],
       },
       method: {
         h: "The method",
         p: [
-          "The forecast runs on hourly data and starts from the last actual reading. We do not extend trends beyond the period the model was trained on. The horizon is 48 hours.",
-          "We measure skill against the simplest option a farmer has for free: assume the water over the next 48 hours stays as it is now. Positive skill means the forecast does better than that. Zero means as good, negative means worse.",
+          "The forecast runs on hourly data and starts from the last actual reading. The horizon is 48 hours.",
+          "We compare it with the simplest option a farmer has for free: assume the water over the next 48 hours stays at the last reading. We divide the forecast's mean error by the error of that option. Below 1 means the forecast is better, above 1 that it is worse.",
+          "We started forecasts at ten weekly points for each time series, 378 forecasts in total. That gives a more honest picture than testing on a single time window.",
         ],
       },
       results: {
         h: "The results",
-        overallCaption: "All 43 time series, 48 hours ahead, before and after two corrections in autumn 2026",
-        cols: ["Measure", "Before", "Now"],
-        tempCaption: "Temperature, 48 hours ahead, the series that beat the baseline",
-        tempCols: ["Site", "Depth", "Skill"],
-        tempNote:
-          "Seven of fifteen temperature series beat the baseline. Sites A and B do so at all three depths. About half of all series do not yet beat it, which is why we do not quote a single accuracy figure for the service.",
+        ratioCaption: "Error relative to the baseline, 48 hours ahead, temperature, oxygen and salinity pooled (below 1 is better)",
+        ratioCols: ["Group", "Ratio"],
+        ratioNote:
+          "Overall the forecast is about as good as the baseline, not better. A check in the system decides which forecasts are shown, and the forecasts that pass it are slightly better than the baseline. The oxygen forecast does not beat the baseline 48 hours ahead, which is also common in the field.",
+        norkystCaption:
+          "Backtest, temperature at one site, 3 and 10 metres: lower error with damped NorKyst800, compared with the same forecast without NorKyst. 82 days from 30 March to 21 June 2026, using the NorKyst archive in place of its forecast",
+        norkystCols: ["Horizon", "Result"],
+        norkystNote:
+          "This is the best result so far. It is one site and one variable, and a backtest, not forecasts issued in advance. Because the archive is more accurate than a real ocean forecast, the live gain is likely smaller.",
       },
-      fix: {
-        h: "What changed the numbers",
+      bands: {
+        h: "The uncertainty band",
         p: [
-          "Not a new model. The forecast started from the model's fitted level instead of the last actual reading, and over 48 hours that offset was most of the error. Once we fixed it, and stopped extending the trend, the median went from losing to the baseline in three of four series to roughly tying it.",
+          "Every forecast has a band meant to catch 80 percent of measurements. For now the bands are too wide: in the latest run every checked series fell inside its band. A band that always hits says too little about how certain the forecast is. We are working on it.",
         ],
       },
       horizon: {
         h: "Why not 30 days",
         p: [
-          "We tested 30 days ahead. There the forecast lost to a flat line in 21 of 34 time series, even after the corrections. So we only show 48 hours.",
+          "In one test window the forecast lost to a flat line in 21 of 34 time series 30 days ahead. So we only show 48 hours.",
         ],
       },
       algae: {
@@ -137,15 +147,22 @@ export const validationCopy = {
       notClaimed: {
         h: "What we do not claim",
         items: [
-          "A single accuracy figure for the whole service.",
+          "That the forecast beats the baseline across the board. Over all 378 forecasts it does not.",
+          "That the oxygen forecast beats the baseline 48 hours ahead.",
+          "That the uncertainty band hits 80 percent in service. It is too wide today.",
           "A 30 day forecast.",
           "Forecasts for sites without current data.",
           "That satellite data predicts algae at these sites today.",
-          "That 80.9 percent holds for every single series. It is a mean, and single series scatter.",
+        ],
+      },
+      earlier: {
+        h: "Figures we have withdrawn",
+        p: [
+          "We used to quote figures from a single test window, including 80.9 percent of measurements inside the uncertainty band and 21 of 43 time series beating the baseline. When we tested over many forecasts they did not hold, so we removed them.",
         ],
       },
     },
-    source: "Source: DuxPace internal test report, November 2026.",
+    source: "Source: DuxPace, own tests, November and December 2026.",
     cta: "Ask for a forecast for your site",
   },
 };
@@ -165,7 +182,7 @@ export default function ValidationView({ lang }: { lang: Language }) {
     headline: c.title,
     description: c.description,
     datePublished: "2026-12-02",
-    dateModified: "2026-12-02",
+    dateModified: "2026-12-25",
     inLanguage: htmlLang[lang],
     mainEntityOfPage: urlFor("validation", lang),
     image: [`${SITE_URL}/images/satellite/nordfjord-2025-07-16.jpg`],
@@ -189,42 +206,41 @@ export default function ValidationView({ lang }: { lang: Language }) {
         <h2 className={h2}>{s.results.h}</h2>
         <div className="mt-6 max-w-3xl overflow-x-auto">
           <table className="w-full border-t border-rule">
-            <caption className="pb-3 text-left text-ink-2">{s.results.overallCaption}</caption>
+            <caption className="pb-3 text-left text-ink-2">{s.results.ratioCaption}</caption>
             <thead>
-              <tr>{s.results.cols.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
+              <tr>{s.results.ratioCols.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
             </thead>
             <tbody>
-              {OVERALL.map((r) => (
-                <tr key={r.metric.en}>
-                  <th scope="row" className="py-3 pr-6 text-left font-normal">{r.metric[lang]}</th>
-                  <td className={td}>{no ? r.before : r.beforeEn}</td>
-                  <td className={`${td} font-semibold`}>{no ? r.after : r.afterEn}</td>
+              {RATIOS.map((r) => (
+                <tr key={r.group.en}>
+                  <th scope="row" className="py-3 pr-6 text-left font-normal">{r.group[lang]}</th>
+                  <td className={`${td} font-semibold`}>{no ? r.ratio : r.ratioEn}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <div className="mt-10 max-w-xl overflow-x-auto">
+        <p className="mt-6 max-w-[65ch]">{s.results.ratioNote}</p>
+        <div className="mt-10 max-w-3xl overflow-x-auto">
           <table className="w-full border-t border-rule">
-            <caption className="pb-3 text-left text-ink-2">{s.results.tempCaption}</caption>
+            <caption className="pb-3 text-left text-ink-2">{s.results.norkystCaption}</caption>
             <thead>
-              <tr>{s.results.tempCols.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
+              <tr>{s.results.norkystCols.map((h) => <th key={h} scope="col" className={th}>{h}</th>)}</tr>
             </thead>
             <tbody>
-              {TEMPERATURE.map((r) => (
-                <tr key={`${r.site}${r.depth}`}>
-                  <td className={td}>{r.site}</td>
-                  <td className={td}>{r.depth} m</td>
-                  <td className={td}>+{no ? r.skill : r.skillEn}</td>
+              {NORKYST.map((r) => (
+                <tr key={r.horizon.en}>
+                  <th scope="row" className="py-3 pr-6 text-left font-normal">{r.horizon[lang]}</th>
+                  <td className={`${td} font-semibold`}>{r.gain[lang]}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-6 max-w-[65ch]">{s.results.tempNote}</p>
+        <p className="mt-6 max-w-[65ch]">{s.results.norkystNote}</p>
       </section>
 
-      {[s.fix, s.horizon, s.algae].map((sec) => (
+      {[s.bands, s.horizon, s.algae].map((sec) => (
         <section key={sec.h}>
           <h2 className={h2}>{sec.h}</h2>
           {sec.p.map((p) => (
@@ -238,6 +254,13 @@ export default function ValidationView({ lang }: { lang: Language }) {
         <ul className="mt-3 list-disc space-y-2 pl-5">
           {s.notClaimed.items.map((i) => <li key={i}>{i}</li>)}
         </ul>
+      </section>
+
+      <section>
+        <h2 className={h2}>{s.earlier.h}</h2>
+        {s.earlier.p.map((p) => (
+          <p key={p} className="mt-4 max-w-[65ch]">{p}</p>
+        ))}
       </section>
 
       <p className="mt-8 text-sm text-ink-2">{c.source}</p>

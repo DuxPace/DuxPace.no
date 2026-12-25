@@ -10,19 +10,19 @@ import ContactForm from "./ContactForm";
 const copy = {
   no: {
     h1: "Vannet i merden, to døgn frem.",
-    lead: "Vi varsler temperatur, oksygen og saltholdighet for hver lokalitet, med et usikkerhetsbånd som faktisk holder. Varselet bygger på sensorene som allerede står i merdene, og oppdateres hver natt.",
+    lead: "Vi varsler temperatur, oksygen og saltholdighet for lokaliteter med sensorer i merden, med et usikkerhetsbånd. Varselet bygger på sensorene som allerede står der, og oppdateres én gang i døgnet.",
     cta: "Be om et varsel for din lokalitet",
     how: "Slik lages varselet",
     evidenceH: "Hva varselet har vist",
     evidence: [
-      "Vi har testet 48-timersvarselet mot det enkleste alternativet en oppdretter har: å anta at vannet i morgen er som vannet nå. For temperatur slår varselet dette ved to lokaliteter i Nordfjord på alle dyp vi måler, 3, 5 og 10 meter.",
-      "Usikkerhetsbåndet er kalibrert. Når vi sier at 80 prosent av målingene vil havne innenfor båndet, havnet 80,9 prosent der i testene.",
+      "Vi har testet 48-timersvarselet mot det enkleste alternativet en oppdretter har: å anta at vannet i morgen er som vannet nå. Over 378 varsler ved fem lokaliteter var modellen omtrent like god som det, ikke bedre. Varslene systemet faktisk viser, slår referansen, mens de det holder tilbake, ikke gjør det.",
+      "Det beste resultatet så langt er en tilbaketest: ved én lokalitet ga dempet bruk av havmodellen NorKyst800 21 prosent lavere feil for temperatur 48 timer frem, og 8 prosent lavere 24 timer frem, sammenlignet med det samme varselet uten NorKyst. Testen gikk over 82 dager i 2026 og brukte NorKyst-arkivet i stedet for selve havvarselet, så gevinsten i drift er trolig mindre.",
     ],
-    evidenceSource: "Kilde: egne tester høsten 2026, 43 tidsserier fra fem lokaliteter.",
+    evidenceSource: "Kilde: egne tester høsten 2026.",
     notH: "Det vi ikke lover",
     not: [
       "At vi kan forutsi algeoppblomstring fra satellitt. Med dataene vi har i dag finner vi ingen sammenheng mellom satellittens klorofyllindeks og algetellingene ved lokalitetene.",
-      "Ett treffsikkerhetstall for hele tjenesten. Omtrent halvparten av tidsseriene slår ennå ikke referansen.",
+      "Ett treffsikkerhetstall for hele tjenesten. Oksygenvarselet slår ikke referansen 48 timer frem ennå.",
     ],
     notLink: "Les hva vi fant om alger",
     testLink: "Se hvordan vi testet",
@@ -30,7 +30,7 @@ const copy = {
     who: [
       {
         h: "Oppdrettere",
-        p: "Et varsel per lokalitet og per dyp, to døgn frem. Nok tid til å planlegge fôring og tiltak før oksygen eller temperatur går feil vei.",
+        p: "Et varsel per målt dyp, to døgn frem, for lokaliteter med sensorer i merden. Nok tid til å planlegge fôring og tiltak før oksygen eller temperatur går feil vei.",
       },
       {
         h: "Forsikring",
@@ -49,19 +49,19 @@ const copy = {
   },
   en: {
     h1: "The water in your pens, two days ahead.",
-    lead: "We forecast temperature, oxygen and salinity for each site, with an uncertainty band that holds up. The forecast is built on the sensors already in your pens and refreshes every night.",
+    lead: "We forecast temperature, oxygen and salinity for sites with sensors in the pens, with an uncertainty band. The forecast is built on the sensors already there and refreshes once a day.",
     cta: "Ask for a forecast for your site",
     how: "How the forecast is made",
     evidenceH: "What the forecast has shown",
     evidence: [
-      "We tested the 48 hour forecast against the simplest option a farmer has: assume the water tomorrow is like the water now. For temperature, the forecast beats that at two sites in Nordfjord at every depth we measure, 3, 5 and 10 metres.",
-      "The uncertainty band is calibrated. When we say 80 percent of measurements will fall inside the band, 80.9 percent did in testing.",
+      "We tested the 48 hour forecast against the simplest option a farmer has: assume the water tomorrow is like the water now. Over 378 forecasts at five sites the model was about as good as that, not better. The forecasts the system actually shows beat the baseline, while the ones it holds back do not.",
+      "The best result so far is a backtest: at one site, a damped use of the NorKyst800 ocean model cut the temperature error by 21 percent 48 hours ahead, and by 8 percent 24 hours ahead, compared with the same forecast without NorKyst. The test ran over 82 days in 2026 and used the NorKyst archive in place of its forecast, so the live gain is likely smaller.",
     ],
-    evidenceSource: "Source: our own tests in autumn 2026, 43 time series from five sites.",
+    evidenceSource: "Source: our own tests in autumn 2026.",
     notH: "What we do not promise",
     not: [
       "That we can predict algal blooms from satellite. With the data we have today we find no relationship between the satellite chlorophyll index and the algae counts at the sites.",
-      "A single accuracy figure for the whole service. About half the time series do not yet beat the baseline.",
+      "A single accuracy figure for the whole service. The oxygen forecast does not yet beat the baseline 48 hours ahead.",
     ],
     notLink: "Read what we found about algae",
     testLink: "See how we tested it",
@@ -69,7 +69,7 @@ const copy = {
     who: [
       {
         h: "Fish farmers",
-        p: "A forecast for each site and each depth, two days ahead. Enough time to plan feeding and measures before oxygen or temperature turn the wrong way.",
+        p: "A forecast for each measured depth, two days ahead, for sites with sensors in the pens. Enough time to plan feeding and measures before oxygen or temperature turn the wrong way.",
       },
       {
         h: "Insurers",
